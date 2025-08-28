@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Identificação de Animais</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    #quiz {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      max-width: 400px;
+      text-align: center;
+    }
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #resultado {
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 15px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div id="quiz">
+    <h2 id="pergunta">O animal é Mamífero, Ave ou Réptil?</h2>
+    <div id="opcoes"></div>
+    <p id="resultado"></p>
+  </div>
+
+  <script>
+    const quiz = document.getElementById("quiz");
+    const pergunta = document.getElementById("pergunta");
+    const opcoes = document.getElementById("opcoes");
+    const resultado = document.getElementById("resultado");
+
+    function mostrarOpcoes(lista, proximaPergunta) {
+      opcoes.innerHTML = "";
+      lista.forEach(opcao => {
+        let btn = document.createElement("button");
+        btn.textContent = opcao.texto;
+        btn.onclick = () => proximaPergunta(opcao.valor);
+        opcoes.appendChild(btn);
+      });
+    }
+
+    function inicio() {
+      resultado.textContent = "";
+      pergunta.textContent = "O animal é Mamífero, Ave ou Réptil?";
+      mostrarOpcoes([
+        { texto: "Mamífero", valor: "mamifero" },
+        { texto: "Ave", valor: "ave" },
+        { texto: "Réptil", valor: "reptil" }
+      ], escolhaTipo);
+    }
+
+    function escolhaTipo(tipo) {
+      if (tipo === "mamifero") {
+        pergunta.textContent = "É Quadrúpede, Bípede, Voador ou Aquático?";
+        mostrarOpcoes([
+          { texto: "Quadrúpede", valor: "quadrupe" },
+          { texto: "Bípede", valor: "bipede" },
+          { texto: "Voador", valor: "morcego" },
+          { texto: "Aquático", valor: "baleia" }
+        ], escolhaMamifero);
+      } else if (tipo === "ave") {
+        pergunta.textContent = "A ave é Não-voadora, Nadadora ou de Rapina?";
+        mostrarOpcoes([
+          { texto: "Não-voadora", valor: "nao-voadora" },
+          { texto: "Nadadora", valor: "pato" },
+          { texto: "De rapina", valor: "aguia" }
+        ], escolhaAve);
+      } else if (tipo === "reptil") {
+        pergunta.textContent = "O réptil tem casco?";
+        mostrarOpcoes([
+          { texto: "Sim", valor: "tartaruga" },
+          { texto: "Não", valor: "semcasco" }
+        ], escolhaReptil);
+      }
+    }
+
+    function escolhaMamifero(valor) {
+      if (valor === "quadrupe") {
+        pergunta.textContent = "É carnívoro ou herbívoro?";
+        mostrarOpcoes([
+          { texto: "Carnívoro", valor: "leao" },
+          { texto: "Herbívoro", valor: "cavalo" }
+        ], mostrarResultado);
+      } else if (valor === "bipede") {
+        pergunta.textContent = "É onívoro ou frutívoro?";
+        mostrarOpcoes([
+          { texto: "Onívoro", valor: "homem" },
+          { texto: "Frutívoro", valor: "macaco" }
+        ], mostrarResultado);
+      } else {
+        mostrarResultado(valor);
+      }
+    }
+
+    function escolhaAve(valor) {
+      if (valor === "nao-voadora") {
+        pergunta.textContent = "É tropical ou polar?";
+        mostrarOpcoes([
+          { texto: "Tropical", valor: "avestruz" },
+          { texto: "Polar", valor: "pinguim" }
+        ], mostrarResultado);
+      } else {
+        mostrarResultado(valor);
+      }
+    }
+
+    function escolhaReptil(valor) {
+      if (valor === "semcasco") {
+        pergunta.textContent = "Esse réptil tem patas?";
+        mostrarOpcoes([
+          { texto: "Sim", valor: "crocodilo" },
+          { texto: "Não", valor: "cobra" }
+        ], mostrarResultado);
+      } else {
+        mostrarResultado(valor);
+      }
+    }
+
+    function mostrarResultado(animal) {
+      const nomes = {
+        leao: "Leão",
+        cavalo: "Cavalo",
+        homem: "Homem",
+        macaco: "Macaco",
+        morcego: "Morcego",
+        baleia: "Baleia",
+        avestruz: "Avestruz",
+        pinguim: "Pinguim",
+        pato: "Pato",
+        aguia: "Águia",
+        tartaruga: "Tartaruga",
+        crocodilo: "Crocodilo",
+        cobra: "Cobra"
+      };
+      resultado.textContent = "O animal escolhido foi: " + nomes[animal];
+      opcoes.innerHTML = "";
+      let reiniciar = document.createElement("button");
+      reiniciar.textContent = "Recomeçar";
+      reiniciar.onclick = inicio;
+      opcoes.appendChild(reiniciar);
+    }
+
+    // Inicia o quiz
+    inicio();
+  </script>
+</body>
+</html>
